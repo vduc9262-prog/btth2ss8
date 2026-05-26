@@ -23,8 +23,15 @@ while True:
         category = input("Nhập danh mục sản phẩm: ").strip().lower()
         keywords = input("Nhập danh sách từ khóa : ").split(",")
 
-        # dùng để xóa khoảng trắng đầu và cuối của từng phần tử của biến keywords() ng dùng nhập vào 
-        keywords = [kw.strip() for kw in keywords]
+        new_keywords = []
+
+        for k in keywords:
+            k = k.strip()   # xóa khoảng trắng đầu cuối
+            
+            if k != "":      # nếu không rỗng thì thêm vào list
+                new_keywords.append(k)
+
+        keywords = new_keywords
 
         print("\n--- Báo cáo ---")
         print("Tên shop:", shop)
